@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base-url" content="http://localhost:5000/api">
+    <title>BizFlow Learn - Enterprise Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>BizFlow Learn</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#learning-hub" class="nav-item" data-page="learning-hub">
+                        <i class="fas fa-book-open"></i> Learning Hub
+                    </a>
+                    <a href="#reports" class="nav-item" data-page="reports">
+                        <i class="fas fa-chart-bar"></i> Reports
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Enterprise Modules</div>
+                    <a href="#procurement" class="nav-item" data-page="procurement">
+                        <i class="fas fa-shopping-cart"></i> Procurement
+                    </a>
+                    <a href="#inventory" class="nav-item" data-page="inventory">
+                        <i class="fas fa-boxes"></i> Inventory
+                    </a>
+                    <a href="#sales" class="nav-item" data-page="sales">
+                        <i class="fas fa-dollar-sign"></i> Sales
+                    </a>
+                    <a href="#finance" class="nav-item" data-page="finance">
+                        <i class="fas fa-chart-pie"></i> Finance
+                    </a>
+                    <a href="#hr" class="nav-item" data-page="hr">
+                        <i class="fas fa-users"></i> Human Resources
+                    </a>
+                    <a href="#manufacturing" class="nav-item" data-page="manufacturing">
+                        <i class="fas fa-industry"></i> Manufacturing
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Organization</div>
+                    <a href="#companies" class="nav-item" data-page="companies">
+                        <i class="fas fa-building"></i> Companies
+                    </a>
+                    <a href="#employees" class="nav-item" data-page="employees">
+                        <i class="fas fa-user-tie"></i> Employees
+                    </a>
+                    <a href="#suppliers" class="nav-item" data-page="suppliers">
+                        <i class="fas fa-truck"></i> Suppliers
+                    </a>
+                    <a href="#customers" class="nav-item" data-page="customers">
+                        <i class="fas fa-handshake"></i> Customers
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Guest</span>
+                        <span class="user-role" id="userRole">User</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="btn btn-icon" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button id="sidebarToggle" class="btn btn-icon">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="breadcrumb" id="breadcrumb">
+                    <span>Home</span>
+                    <span class="separator">/</span>
+                    <span class="active">Dashboard</span>
+                </div>
+                <div class="top-bar-actions">
+                    <button class="btn btn-icon" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="page-header">
+                        <div>
+                            <h1>Dashboard</h1>
+                            <p class="page-subtitle">Welcome to BizFlow Learn - Your Enterprise Learning Platform</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="app.navigateTo('learning-hub')">
+                                <i class="fas fa-play"></i> Continue Learning
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalModules">0</h3>
+                                <p>Learning Modules</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="completedModules">0</h3>
+                                <p>Completed</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="averageScore">0%</h3>
+                                <p>Average Score</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon info">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="timeSpent">0h</h3>
+                                <p>Time Spent</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Continue Learning</h3>
+                                <a href="#learning-hub" class="card-action">View All</a>
+                            </div>
+                            <div class="card-body" id="continueLearning">
+                                <p class="empty-state">No modules in progress</p>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Recent Activity</h3>
+                            </div>
+                            <div class="card-body" id="recentActivity">
+                                <p class="empty-state">No recent activity</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Hub Page -->
+                <div id="learning-hub" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Learning Hub</h1>
+                            <p class="page-subtitle">Master Enterprise Business Processes Through Interactive Simulations</p>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="moduleSearch" placeholder="Search modules..." class="form-input">
+                        <select id="categoryFilter" class="form-select">
+                            <option value="">All Categories</option>
+                            <option value="Procurement">Procurement</option>
+                            <option value="Inventory">Inventory</option>
+                            <option value="Sales">Sales</option>
+                            <option value="Finance">Finance</option>
+                            <option value="HR">Human Resources</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                        </select>
+                        <select id="difficultyFilter" class="form-select">
+                            <option value="">All Levels</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+
+                    <div class="modules-grid" id="modulesGrid">
+                        <!-- Modules loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Module Detail Page -->
+                <div id="module-detail" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1 id="moduleDetailTitle">Module Title</h1>
+                            <p class="page-subtitle" id="moduleDetailDescription">Module description</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" id="startModuleBtn">
+                                <i class="fas fa-play"></i> Start Module
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="module-detail-grid">
+                        <div class="module-main">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Business Explanation</h3>
+                                </div>
+                                <div class="card-body" id="moduleBusinessExplanation">
+                                    <!-- Content loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Workflow Steps</h3>
+                                </div>
+                                <div class="card-body" id="moduleWorkflow">
+                                    <!-- Workflow loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="module-sidebar">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Module Info</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="info-list" id="moduleInfo">
+                                        <!-- Info loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3>Knowledge Quiz</h3>
+                                </div>
+                                <div class="card-body" id="moduleQuiz">
+                                    <!-- Quiz loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Procurement Page -->
+                <div id="procurement" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Procurement</h1>
+                            <p class="page-subtitle">Purchase Requisitions, Purchase Orders, and Goods Receipts</p>
+                        </div>
+                        <div class="page-actions">
+                            <button class="btn btn-primary" onclick="app.showProcurementModal('requisition')">
+                                <i class="fas fa-plus"></i> New Requisition
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="requisitions">Purchase Requisitions</button>
+                        <button class="tab-btn" data-tab="purchase-orders">Purchase Orders</button>
+                        <button class="tab-btn" data-tab="goods-receipts">Goods Receipts</button>
+                    </div>
+
+                    <div id="requisitions" class="tab-content active">
+                        <div class="table-container">
+                            <table class="data-table" id="requisitionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Requisition #</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="purchase-orders" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="purchaseOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Supplier</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="goods-receipts" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="goodsReceiptsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Receipt #</th>
+                                        <th>PO #</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Quantity</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Page -->
+                <div id="inventory" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Inventory</h1>
+                            <p class="page-subtitle">Products, Stock Levels, and Warehouse Management</p>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="stock">Stock</button>
+                        <button class="tab-btn" data-tab="products">Products</button>
+                        <button class="tab-btn" data-tab="warehouses">Warehouses</button>
+                        <button class="tab-btn" data-tab="transfers">Transfers</button>
+                    </div>
+
+                    <div id="stock" class="tab-content active">
+                        <div class="table-container">
+                            <table class="data-table" id="stockTable">
+                                <thead>
+                                    <tr>
+                                        <th>Material</th>
+                                        <th>Warehouse</th>
+                                        <th>Quantity</th>
+                                        <th>Reserved</th>
+                                        <th>Available</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="products" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="productsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Name</th>
+                                        <th>Category</th>
+                                        <th>Unit Price</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="warehouses" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="warehousesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Name</th>
+                                        <th>Location</th>
+                                        <th>Stock Items</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="transfers" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="transfersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Transfer #</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Page -->
+                <div id="sales" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Sales</h1>
+                            <p class="page-subtitle">Quotations, Sales Orders, Deliveries, and Invoices</p>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="quotations">Quotations</button>
+                        <button class="tab-btn" data-tab="sales-orders">Sales Orders</button>
+                        <button class="tab-btn" data-tab="deliveries">Deliveries</button>
+                    </div>
+
+                    <div id="quotations" class="tab-content active">
+                        <div class="table-container">
+                            <table class="data-table" id="quotationsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Quotation #</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="sales-orders" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="salesOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="deliveries" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="deliveriesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Delivery #</th>
+                                        <th>Order #</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance Page -->
+                <div id="finance" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Finance</h1>
+                            <p class="page-subtitle">Invoices, Payments, and Financial Management</p>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="invoices">Invoices</button>
+                        <button class="tab-btn" data-tab="payments">Payments</button>
+                        <button class="tab-btn" data-tab="journal-entries">Journal Entries</button>
+                    </div>
+
+                    <div id="invoices" class="tab-content active">
+                        <div class="table-container">
+                            <table class="data-table" id="invoicesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Invoice #</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Due Date</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="payments" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="paymentsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Payment #</th>
+                                        <th>Invoice #</th>
+                                        <th>Date</th>
+                                        <th>Method</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="journal-entries" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="journalEntriesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Entry #</th>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HR Page -->
+                <div id="hr" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Human Resources</h1>
+                            <p class="page-subtitle">Employees, Attendance, Leave, Payroll, and Performance</p>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="hr-employees">Employees</button>
+                        <button class="tab-btn" data-tab="attendance">Attendance</button>
+                        <button class="tab-btn" data-tab="leave">Leave</button>
+                        <button class="tab-btn" data-tab="payroll">Payroll</button>
+                        <button class="tab-btn" data-tab="performance">Performance</button>
+                    </div>
+
+                    <div id="hr-employees" class="tab-content active">
+                        <div class="table-container">
+                            <table class="data-table" id="hrEmployeesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Designation</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="attendance" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="attendanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Date</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Hours</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="leave" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="leaveTable">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Type</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Days</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="payroll" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="payrollTable">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Period</th>
+                                        <th>Basic Salary</th>
+                                        <th>Allowances</th>
+                                        <th>Deductions</th>
+                                        <th>Net Salary</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="performance" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="performanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Employee</th>
+                                        <th>Review Period</th>
+                                        <th>Rating</th>
+                                        <th>Reviewer</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manufacturing Page -->
+                <div id="manufacturing" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Manufacturing</h1>
+                            <p class="page-subtitle">Bills of Materials, Production Orders, and Quality Checks</p>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="production-orders">Production Orders</button>
+                        <button class="tab-btn" data-tab="bom">Bills of Materials</button>
+                        <button class="tab-btn" data-tab="work-centers">Work Centers</button>
+                        <button class="tab-btn" data-tab="quality">Quality Checks</button>
+                    </div>
+
+                    <div id="production-orders" class="tab-content active">
+                        <div class="table-container">
+                            <table class="data-table" id="productionOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>BOM</th>
+                                        <th>Work Center</th>
+                                        <th>Planned Qty</th>
+                                        <th>Produced</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="bom" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="bomTable">
+                                <thead>
+                                    <tr>
+                                        <th>BOM #</th>
+                                        <th>Product</th>
+                                        <th>Version</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="work-centers" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="workCentersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Code</th>
+                                        <th>Name</th>
+                                        <th>Location</th>
+                                        <th>Capacity/hr</th>
+                                        <th>Cost/hr</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="quality" class="tab-content">
+                        <div class="table-container">
+                            <table class="data-table" id="qualityTable">
+                                <thead>
+                                    <tr>
+                                        <th>Check #</th>
+                                        <th>Type</th>
+                                        <th>Production Order</th>
+                                        <th>Inspected</th>
+                                        <th>Passed</th>
+                                        <th>Failed</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Companies Page -->
+                <div id="companies" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Companies</h1>
+                            <p class="page-subtitle">Manage organizations and branches</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showCompanyModal()">
+                            <i class="fas fa-plus"></i> Add Company
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="companiesTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Industry</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Employees Page -->
+                <div id="employees" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Employees</h1>
+                            <p class="page-subtitle">Manage employee records and information</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showEmployeeModal()">
+                            <i class="fas fa-plus"></i> Add Employee
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="employeesTable">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Department</th>
+                                    <th>Designation</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Suppliers Page -->
+                <div id="suppliers" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Suppliers</h1>
+                            <p class="page-subtitle">Manage supplier relationships and information</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showSupplierModal()">
+                            <i class="fas fa-plus"></i> Add Supplier
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="suppliersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Rating</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Customers Page -->
+                <div id="customers" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Customers</h1>
+                            <p class="page-subtitle">Manage customer relationships and information</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="app.showCustomerModal()">
+                            <i class="fas fa-plus"></i> Add Customer
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table" id="customersTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Contact</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports" class="page">
+                    <div class="page-header">
+                        <div>
+                            <h1>Reports</h1>
+                            <p class="page-subtitle">Business intelligence and analytics</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="reportCompanies">0</h3>
+                                <p>Companies</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="reportEmployees">0</h3>
+                                <p>Employees</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="reportSuppliers">0</h3>
+                                <p>Suppliers</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon info">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="reportCustomers">0</h3>
+                                <p>Customers</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Procurement Stats</h3>
+                            </div>
+                            <div class="card-body" id="procurementStats">
+                                <p class="empty-state">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Sales Stats</h3>
+                            </div>
+                            <div class="card-body" id="salesStats">
+                                <p class="empty-state">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Inventory Stats</h3>
+                            </div>
+                            <div class="card-body" id="inventoryStats">
+                                <p class="empty-state">Loading...</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Learning Stats</h3>
+                            </div>
+                            <div class="card-body" id="learningStats">
+                                <p class="empty-state">Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Create New</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Form content loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalSave">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+# Build results
+bin/
+obj/
+out/
+dist/
+build/
+
+# .NET
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
+
+# Visual Studio / Rider / IDE
+.vs/
+.vscode/
+.idea/
+*.sln.iml
+
+# User secrets / production configs
+secrets.json
+appsettings.Production.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs/
+*.log
+
+# Docker local overrides
+docker-compose*.yml
+Dockerfile
+.dockerignore
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Node/Frontend
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test results
+TestResults/
+coverage/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Packages
+*.nupkg
+*.snupkg
+packages/
